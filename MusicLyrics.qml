@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -1002,7 +1003,7 @@ PluginComponent {
                     anchors.centerIn: parent
                     spacing: Theme.spacingXS
 
-                    DankIcon {
+                    DIcon {
                         anchors.verticalCenter: parent.verticalCenter
                         name: activePlayer && activePlayer.playbackState === MprisPlaybackState.Playing ? "lyrics" : "pause"
                         size: Theme.fontSizeSmall
@@ -1040,7 +1041,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "lyrics"
                 size: Theme.iconSize
                 color: root.lyricsLines.length > 0 ? Theme.primary : Theme.surfaceVariantText
@@ -1108,7 +1109,7 @@ PluginComponent {
                                     spacing: Theme.spacingS
                                     width: parent.width
 
-                                    DankIcon {
+                                    DIcon {
                                         name: root.activePlayer && root.activePlayer.playbackState === MprisPlaybackState.Playing ? "play_circle" : "pause_circle"
                                         size: 20
                                         color: root.activePlayer ? Theme.primary : Theme.surfaceVariantText
@@ -1145,7 +1146,7 @@ PluginComponent {
 
                                     Row {
                                         spacing: Theme.spacingXS
-                                        DankIcon {
+                                        DIcon {
                                             name: "person"
                                             size: 14
                                             color: Theme.surfaceVariantText
@@ -1164,7 +1165,7 @@ PluginComponent {
                                     Row {
                                         spacing: Theme.spacingXS
                                         visible: root.currentAlbum !== ""
-                                        DankIcon {
+                                        DIcon {
                                             name: "album"
                                             size: 14
                                             color: Theme.surfaceVariantText
@@ -1187,7 +1188,7 @@ PluginComponent {
                                     spacing: 4
                                     visible: root.activePlayer && root.currentDuration > 0
 
-                                    DankSeekbar {
+                                    DSeekbar {
                                         id: progressSeekbar
                                         width: parent.width
                                         height: 20
@@ -1255,14 +1256,14 @@ PluginComponent {
                             }
 
                             // Album cover art
-                            DankAlbumArt {
+                            MediaArtwork {
                                 id: _coverArt
                                 width: 80
                                 height: 80
                                 visible: root.activePlayer && (root.activePlayer.trackArtUrl ?? "") !== ""
                                 anchors.verticalCenter: parent.verticalCenter
-                                activePlayer: root.activePlayer
-                                showAnimation: true
+                                cornerRadius: width / 2
+                                artUrl: root.activePlayer?.trackArtUrl ?? ""
                             }
                         }
                     }
@@ -1354,7 +1355,7 @@ PluginComponent {
                 color: sourceCard.sourceStatus === 0 ? Theme.withAlpha(Theme.surfaceContainerHighest, 0.5) : Theme.withAlpha(root.chipColor(sourceCard.sourceStatus), 0.15)
                 anchors.verticalCenter: parent.verticalCenter
 
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: sourceCard.icon
                     size: 14
@@ -1389,7 +1390,7 @@ PluginComponent {
                         anchors.centerIn: parent
                         spacing: 4
 
-                        DankIcon {
+                        DIcon {
                             name: root.chipIcon(sourceCard.sourceStatus)
                             size: 12
                             color: root.chipColor(sourceCard.sourceStatus)
