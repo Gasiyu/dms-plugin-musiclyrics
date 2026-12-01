@@ -3,6 +3,7 @@
   "name": "Music Lyrics",
   "description": "Display synced music lyrics from multiple sources",
   "version": "1.5.0",
+  "requires_dms": ">=2.0.0",
   "author": "gasiyu",
   "icon": "lyrics",
   "type": "widget",
